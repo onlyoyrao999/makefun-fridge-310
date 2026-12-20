@@ -18,11 +18,15 @@ def verify(msg):
         raise ValueError("one line, like every other night")
     if len(msg) > MAX_CHARS:
         raise ValueError(f"{len(msg)} chars exceeds {MAX_CHARS}")
+    if "2 AM" not in msg:
+        raise ValueError("the complaint must be a 2 AM one")
+    if msg[-1] not in ".!?":
+        raise ValueError("the complaint must end with punctuation")
 
 
 def main():
     verify(LINE)
-    assert 1 <= len(LINE) <= MAX_CHARS, "gate is 1-139 chars"
+    assert 1 <= len(LINE) <= MAX_CHARS, f"gate is 1-{MAX_CHARS} chars, got {len(LINE)}"
     dest = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
